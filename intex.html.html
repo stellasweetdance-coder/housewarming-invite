@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>House Warming Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#fdfbfb,#ebedee);
+overflow-x:hidden;
+}
+
+/* OPEN SCREEN */
+
+#openScreen{
+position:fixed;
+width:100%;
+height:100vh;
+background:#ffffff;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:10;
+}
+
+#openBtn{
+padding:20px 40px;
+font-size:22px;
+border:none;
+background:#ff6b81;
+color:white;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+#openBtn:hover{
+background:#ff4757;
+}
+
+/* MAIN CONTENT */
+
+#mainContent{
+display:none;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* Floating flowers */
+
+.flower{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall 10s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px) rotate(0)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+.header{
+padding:40px 20px;
+}
+
+.house{
+font-size:70px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+h1{
+font-size:45px;
+}
+
+.card{
+background:white;
+margin:auto;
+width:90%;
+max-width:650px;
+padding:30px;
+border-radius:15px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.15);
+}
+
+.invite-img{
+width:100%;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.details{
+font-size:20px;
+margin:10px;
+}
+
+.countdown{
+font-size:26px;
+font-weight:bold;
+margin-top:20px;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.map{
+background:#2ecc71;
+color:white;
+}
+
+.rsvp{
+background:#25D366;
+color:white;
+}
+
+.footer{
+margin-top:30px;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- OPEN SCREEN -->
+
+<div id="openScreen">
+
+<h2>You're Invited 🎉</h2>
+
+<button id="openBtn" onclick="openInvite()">
+Tap to Open Invitation
+</button>
+
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainContent">
+
+<div class="header">
+
+<h2>Rajesh Purushan and Family</h2>
+<p>Inviting you to our</p>
+
+<div class="house">🏠</div>
+
+<h1>House Warming</h1>
+
+</div>
+
+
+<div class="card">
+
+<img src="invitation.jpg" class="invite-img">
+
+<div class="details">
+📅 Sunday • April 26 • 2026
+</div>
+
+<div class="details">
+⏰ 12 PM onwards
+</div>
+
+<div class="details">
+📍 Revathi, Kodamthuruthu<br>
+Kothiyathodu PO
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<button class="map" onclick="openMap()">📍 View Location</button>
+
+<button class="rsvp" onclick="rsvp()">📩 RSVP on WhatsApp</button>
+
+</div>
+
+
+<div class="footer">
+We look forward to celebrating with you ❤️
+</div>
+
+</div>
+
+
+
+<script>
+
+/* OPEN INVITATION */
+
+function openInvite(){
+
+document.getElementById("openScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+
+document.getElementById("music").play();
+
+createFlowers();
+
+}
+
+
+/* COUNTDOWN */
+
+var eventDate = new Date("April 26, 2026 12:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+var distance = eventDate - now;
+
+var d = Math.floor(distance/(1000*60*60*24));
+var h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var m = Math.floor((distance%(1000*60*60))/(1000*60));
+var s = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+"Event begins in: "+d+"d "+h+"h "+m+"m "+s+"s";
+
+},1000);
+
+
+/* MAP */
+
+function openMap(){
+window.open("https://maps.google.com");
+}
+
+
+/* RSVP */
+
+function rsvp(){
+window.open("https://wa.me/");
+}
+
+
+/* FLOWERS */
+
+function createFlowers(){
+
+for(let i=0;i<15;i++){
+
+let flower=document.createElement("div");
+
+flower.innerHTML="🌸";
+flower.className="flower";
+
+flower.style.left=Math.random()*100+"%";
+flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(flower);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
